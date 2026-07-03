@@ -1,0 +1,822 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign breadcrumb_collection = collection
+  if breadcrumb_collection == nil
+    assign breadcrumb_collection = product.collections.first
+  endif
+
+  assign product_form_id = 'knr-product-form-' | append: section.id
+  assign variants_available_arr = product.variants | map: 'available'
+  assign variants_option1_arr = product.variants | map: 'option1'
+  assign variants_option2_arr = product.variants | map: 'option2'
+  assign variants_option3_arr = product.variants | map: 'option3'
+  assign image_media = product.media | where: 'media_type', 'image'
+  assign mobile_first_image = product.metafields.custom.mobile_product_1st_image.value
+  assign mobile_remaining_media_count = image_media.size | minus: 1
+  if mobile_remaining_media_count < 0
+    assign mobile_remaining_media_count = 0
+  endif
+  assign mobile_slide_count = mobile_remaining_media_count
+  if mobile_first_image != blank
+    assign mobile_slide_count = mobile_slide_count | plus: 1
+  endif
+-%}
+
+{{ 'knr-product-main.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="knr-product-main-{{ section.id }}"
+  class="knr-product-main"
+  data-section="{{ section.id }}"
+>
+  <div class="knr-product-main__container">
+    <div class="knr-product-main__layout">
+      <knr-product-gallery class="knr-product-main__gallery" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
+        <div class="knr-product-main__desktop-media">
+          <div class="knr-product-main__hero">
+            {%- if image_media.size > 0 -%}
+              <figure class="knr-product-main__hero-figure">
+                {{
+                  image_media.first
+                  | image_url: width: 2400
+                  | image_tag:
+                    loading: 'eager',
+                    widths: '800, 1200, 1600, 2000, 2400',
+                    sizes: '100vw',
+                    class: 'knr-product-main__hero-image',
+                    alt: image_media.first.alt | default: product.title | escape
+                }}
+              </figure>
+            {%- else -%}
+              <figure class="knr-product-main__hero-figure">
+                {{ 'product-apparel-1' | placeholder_svg_tag: 'knr-product-main__hero-image' }}
+              </figure>
+            {%- endif -%}
+          </div>
+
+          {%- if image_media.size > 1 -%}
+            <div class="knr-product-main__gallery-grid">
+              {%- for media in image_media -%}
+                {%- unless forloop.first -%}
+                  <figure class="knr-product-main__gallery-grid-item">
+                    {{
+                      media
+                      | image_url: width: 1200
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '400, 468, 800, 936',
+                        sizes: '468px',
+                        class: 'knr-product-main__gallery-grid-image',
+                        alt: media.alt | default: product.title | escape
+                    }}
+                  </figure>
+                {%- endunless -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="knr-product-main__mobile-media">
+          {% render 'knr-product-main-tags', modifier_class: 'knr-product-main__tag-list--media' %}
+          <div class="knr-product-main__gallery-track">
+            {%- if mobile_slide_count > 0 -%}
+              {%- if mobile_first_image != blank -%}
+                <figure class="knr-product-main__gallery-slide knr-product-main__gallery-slide--mobile-first">
+                  {{
+                    mobile_first_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'eager',
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '100vw',
+                      class: 'knr-product-main__gallery-image knr-product-main__gallery-image--mobile-first',
+                      alt: mobile_first_image.alt | default: product.title | escape
+                  }}
+                </figure>
+              {%- endif -%}
+
+              {%- for media in image_media -%}
+                {%- unless forloop.first -%}
+                  <figure class="knr-product-main__gallery-slide">
+                    {{
+                      media
+                      | image_url: width: 1200
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '400, 600, 800, 1000, 1200',
+                        sizes: '100vw',
+                        class: 'knr-product-main__gallery-image',
+                        alt: media.alt | default: product.title | escape
+                    }}
+                  </figure>
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- else -%}
+              <figure class="knr-product-main__gallery-slide">
+                {{ 'product-apparel-1' | placeholder_svg_tag: 'knr-product-main__gallery-image' }}
+              </figure>
+            {%- endif -%}
+          </div>
+
+          {%- if mobile_slide_count > 1 -%}
+            <div class="knr-product-main__gallery-controls">
+              <button
+                type="button"
+                class="knr-product-main__gallery-nav knr-product-main__gallery-nav--prev is-hidden"
+                data-gallery-prev
+                aria-label="{{ 'general.slider.previous_slide' | t }}"
+                disabled
+              >
+                {% render 'knr-icon-gallery-chevron' %}
+              </button>
+
+              <div class="knr-product-main__gallery-progress" aria-hidden="true">
+                {%- for i in (1..mobile_slide_count) -%}
+                  <span
+                    class="knr-product-main__gallery-progress-segment{% if forloop.first %} is-active{% endif %}"
+                    data-gallery-progress-segment
+                  ></span>
+                {%- endfor -%}
+              </div>
+
+              <button
+                type="button"
+                class="knr-product-main__gallery-nav knr-product-main__gallery-nav--next"
+                data-gallery-next
+                aria-label="{{ 'general.slider.next_slide' | t }}"
+              >
+                {% render 'knr-icon-gallery-chevron' %}
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </knr-product-gallery>
+
+      <div class="knr-product-main__info">
+        {%- liquid
+          assign accordion_group_open = false
+          assign trust_group_open = false
+          assign delivery_slides = section.blocks | where: 'type', 'delivery_carousel_slide'
+          assign price_block = section.blocks | where: 'type', 'price' | first
+        -%}
+
+        <knr-product-form data-section="{{ section.id }}">
+          {%- form 'product', product, id: product_form_id, class: 'knr-product-main__form', novalidate: 'novalidate' -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ selected_variant.id }}"
+              {% unless selected_variant.available %}disabled{% endunless %}
+            >
+
+            {%- for block in section.blocks -%}
+              {%- unless block.type == 'accordion' -%}
+                {%- if accordion_group_open -%}
+                  </div>
+                  {%- assign accordion_group_open = false -%}
+                {%- endif -%}
+              {%- endunless -%}
+
+              {%- unless block.type == 'trust_badge' -%}
+                {%- if trust_group_open -%}
+                  </div>
+                  {%- assign trust_group_open = false -%}
+                {%- endif -%}
+              {%- endunless -%}
+
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  {% render block %}
+
+                {%- when 'breadcrumb' -%}
+                  <nav class="knr-product-main__breadcrumb" aria-label="{{ block.settings.aria_label }}" {{ block.shopify_attributes }}>
+                    <a class="knr-product-main__breadcrumb-link" href="{{ routes.root_url }}">
+                      {{- block.settings.home_label -}}
+                    </a>
+                    {%- if breadcrumb_collection -%}
+                      <span class="knr-product-main__breadcrumb-separator" aria-hidden="true">/</span>
+                      <a class="knr-product-main__breadcrumb-link" href="{{ breadcrumb_collection.url }}">
+                        {{- breadcrumb_collection.title -}}
+                      </a>
+                    {%- endif -%}
+                    <span class="knr-product-main__breadcrumb-separator" aria-hidden="true">/</span>
+                    <span aria-current="page">{{ product.title }}</span>
+                  </nav>
+
+                {%- when 'title' -%}
+                  {% render 'knr-product-main-tags' %}
+                  <div class="knr-product-main__product-header">
+                    <div class="knr-product-main__title-price-row" {{ block.shopify_attributes }}>
+                      <h1 class="knr-product-main__title">{{ product.title | escape }}</h1>
+
+                      {%- if price_block -%}
+                        <div class="knr-product-main__price-host knr-product-main__price-host--mobile">
+                          {% render 'knr-price',
+                            product: product,
+                            use_variant: true,
+                            unit_price_text: price_block.settings.unit_price_text
+                          %}
+                        </div>
+                      {%- endif -%}
+                    </div>
+
+                    {%- if block.settings.rating_value != blank or block.settings.rating_count != blank -%}
+                      <div
+                        class="knr-product-main__rating"
+                        {% if block.settings.rating_value != blank and block.settings.rating_count != blank %}
+                          role="img"
+                          aria-label="{{ block.settings.rating_value }}, {{ block.settings.rating_count }}"
+                        {% endif %}
+                      >
+                        {%- if block.settings.rating_value != blank -%}
+                          <div class="knr-product-main__rating-top">
+                            <span class="knr-product-main__stars" aria-hidden="true">
+                              {%- for i in (1..5) -%}
+                                {% render 'knr-icon-star' %}
+                              {%- endfor -%}
+                            </span>
+                            <span class="knr-product-main__rating-value" aria-hidden="true">
+                              {{- block.settings.rating_value -}}
+                            </span>
+                          </div>
+                        {%- endif -%}
+                        {%- if block.settings.rating_count != blank -%}
+                          <span class="knr-product-main__rating-count">{{ block.settings.rating_count }}</span>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+
+                {%- when 'description' -%}
+                  {%- if product.description != blank -%}
+                    <div class="knr-product-main__description rte" {{ block.shopify_attributes }}>
+                      {{ product.description }}
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'variant_picker' -%}
+                  {%- unless product.has_only_default_variant -%}
+                    <knr-variant-picker
+                      class="knr-product-main__variants"
+                      data-section="{{ section.id }}"
+                      data-url="{{ product.url }}"
+                      data-update-url="true"
+                      {{ block.shopify_attributes }}
+                    >
+                      {%- for option in product.options_with_values -%}
+                        <div class="knr-product-main__variant-group">
+                          <p class="knr-product-main__variant-label" id="knr-variant-label-{{ section.id }}-{{ forloop.index0 }}">
+                            {%- if block.settings.variant_label != blank -%}
+                              {{ block.settings.variant_label }}
+                            {%- else -%}
+                              {{ option.name }}
+                            {%- endif -%}
+                          </p>
+                          <div
+                            class="knr-product-main__variant-options"
+                            role="group"
+                            aria-labelledby="knr-variant-label-{{ section.id }}-{{ forloop.index0 }}"
+                          >
+                            {%- for value in option.values -%}
+                              {%- liquid
+                                assign option_disabled = true
+
+                                for option1_name in variants_option1_arr
+                                  case option.position
+                                    when 1
+                                      if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                                        assign option_disabled = false
+                                      endif
+                                    when 2
+                                      if option1_name == selected_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                                        assign option_disabled = false
+                                      endif
+                                    when 3
+                                      if option1_name == selected_variant.option1 and variants_option2_arr[forloop.index0] == selected_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                                        assign option_disabled = false
+                                      endif
+                                  endcase
+                                endfor
+                              -%}
+                              <button
+                                type="button"
+                                class="knr-product-main__variant-option{% if option.selected_value == value %} knr-product-main__variant-option--selected{% endif %}{% if option_disabled %} knr-product-main__variant-option--disabled{% endif %}"
+                                data-option-index="{{ option.position | minus: 1 }}"
+                                data-option-value="{{ value | escape }}"
+                                {% if option_disabled %}disabled{% endif %}
+                              >
+                                {{ value }}
+                              </button>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                      {%- endfor -%}
+                      <script type="application/json">
+                        {{ product.variants | json }}
+                      </script>
+                    </knr-variant-picker>
+                  {%- endunless -%}
+
+                {%- when 'price' -%}
+                  <div class="knr-product-main__price-host knr-product-main__price-host--desktop" id="knr-price-{{ section.id }}" {{ block.shopify_attributes }}>
+                    {% render 'knr-price',
+                      product: product,
+                      use_variant: true,
+                      unit_price_text: block.settings.unit_price_text
+                    %}
+                  </div>
+
+                {%- when 'buy_buttons' -%}
+                  <div class="knr-product-main__actions" {{ block.shopify_attributes }}>
+                    <input
+                      type="hidden"
+                      name="quantity"
+                      value="{{ selected_variant.quantity_rule.min | default: 1 }}"
+                    >
+
+                    <button
+                      id="knr-submit-{{ section.id }}"
+                      type="submit"
+                      name="add"
+                      class="knr-product-main__submit"
+                      {% unless selected_variant.available %}disabled{% endunless %}
+                    >
+                      <span class="knr-product-main__submit-label">
+                        {%- if selected_variant.available -%}
+                          {{ block.settings.add_to_cart_label }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                    </button>
+
+                    {%- if delivery_slides.size > 0 -%}
+                      <knr-delivery-carousel class="knr-product-main__delivery-carousel">
+                        <div class="knr-product-main__delivery-carousel-viewport">
+                          <div class="knr-product-main__delivery-carousel-track">
+                            {%- for slide_block in delivery_slides -%}
+                              <p class="knr-product-main__delivery-carousel-slide" {{ slide_block.shopify_attributes }}>
+                                {{- slide_block.settings.text -}}
+                              </p>
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                        {%- if delivery_slides.size > 1 -%}
+                          <ul class="knr-product-main__delivery-carousel-dots" role="tablist">
+                            {%- for slide_block in delivery_slides -%}
+                              <li>
+                                <button
+                                  type="button"
+                                  class="knr-product-main__delivery-carousel-dot{% if forloop.first %} knr-product-main__delivery-carousel-dot--active{% endif %}"
+                                  aria-label="Slide {{ forloop.index }}"
+                                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                                ></button>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </knr-delivery-carousel>
+                    {%- endif -%}
+                  </div>
+
+                {%- when 'delivery_carousel_slide' -%}
+                  {%- comment -%} Rendered inside the buy buttons block {%- endcomment -%}
+
+                {%- when 'accordion' -%}
+                  {%- unless accordion_group_open -%}
+                    <div class="knr-product-main__accordions">
+                    {%- assign accordion_group_open = true -%}
+                  {%- endunless -%}
+
+                  <details
+                    class="knr-product-main__accordion{% if block.settings.show_bottom_border == false %} knr-product-main__accordion--no-border{% endif %}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <summary class="knr-product-main__accordion-summary">
+                      <span>{{ block.settings.heading }}</span>
+                      <svg
+                        class="knr-product-main__accordion-icon"
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 12 8"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M1 1.5L6 6.5L11 1.5"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </summary>
+                    <div class="knr-product-main__accordion-content rte">
+                      {%- if block.settings.use_product_description -%}
+                        {{ product.description }}
+                      {%- else -%}
+                        {{ block.settings.content }}
+                      {%- endif -%}
+                    </div>
+                  </details>
+
+                {%- when 'trust_badge' -%}
+                  {%- unless trust_group_open -%}
+                    <div class="knr-product-main__trust">
+                    {%- assign trust_group_open = true -%}
+                  {%- endunless -%}
+
+                  <div class="knr-product-main__trust-item" {{ block.shopify_attributes }}>
+                    {%- if block.settings.icon != blank -%}
+                      {{
+                        block.settings.icon
+                        | image_url: width: 40
+                        | image_tag: class: 'knr-product-main__trust-icon', loading: 'lazy', alt: ''
+                      }}
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <p class="knr-product-main__trust-text">{{ block.settings.text }}</p>
+                    {%- endif -%}
+                  </div>
+
+                {%- when 'custom_liquid' -%}
+                  {{ block.settings.custom_liquid }}
+
+                {%- when 'upsells' -%}
+                  {%- liquid
+                    assign upsell_count = 0
+                    for upsell_product in block.settings.products
+                      if upsell_product.id == product.id
+                        continue
+                      endif
+                      if upsell_product.available
+                        assign upsell_count = upsell_count | plus: 1
+                      endif
+                    endfor
+                  -%}
+                  {%- if upsell_count > 0 -%}
+                    <div class="knr-product-main__upsells" {{ block.shopify_attributes }}>
+                      <knr-upsell-carousel class="knr-product-main__upsell-carousel">
+                        <div class="knr-product-main__upsell-header">
+                          {%- if block.settings.heading != blank -%}
+                            <h2 class="knr-product-main__upsell-heading">{{ block.settings.heading | escape }}</h2>
+                          {%- endif -%}
+                          <div class="knr-product-main__upsell-nav">
+                            <button
+                              type="button"
+                              class="knr-product-main__upsell-prev"
+                              aria-label="{{ 'general.slider.previous_slide' | t }}"
+                            >
+                              <svg
+                                class="knr-product-main__upsell-nav-icon"
+                                aria-hidden="true"
+                                focusable="false"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  d="M7.5 2L3.5 6L7.5 10"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                />
+                              </svg>
+                            </button>
+                            <button
+                              type="button"
+                              class="knr-product-main__upsell-next"
+                              aria-label="{{ 'general.slider.next_slide' | t }}"
+                            >
+                              <svg
+                                class="knr-product-main__upsell-nav-icon"
+                                aria-hidden="true"
+                                focusable="false"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  d="M4.5 2L8.5 6L4.5 10"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div class="knr-product-main__upsell-viewport">
+                          <div class="knr-product-main__upsell-track">
+                            {%- for upsell_product in block.settings.products -%}
+                              {%- unless upsell_product.id == product.id or upsell_product.available == false -%}
+                                {% render 'knr-upsell-card', upsell_product: upsell_product %}
+                              {%- endunless -%}
+                            {%- endfor -%}
+                          </div>
+                        </div>
+                      </knr-upsell-carousel>
+                    </div>
+                  {%- endif -%}
+
+              {%- endcase -%}
+            {%- endfor -%}
+
+            {%- if accordion_group_open -%}
+              </div>
+            {%- endif -%}
+
+            {%- if trust_group_open -%}
+              </div>
+            {%- endif -%}
+
+            <p class="knr-product-main__form-error" hidden></p>
+          {%- endform -%}
+        </knr-product-form>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ 'knr-product-main.js' | asset_url }}" defer="defer"></script>
+</section>
+
+{% schema %}
+{
+  "name": "KNR Product Main",
+  "tag": "section",
+  "class": "knr-product-main-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "breadcrumb",
+      "name": "Breadcrumb",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "aria_label",
+          "label": "Aria label",
+          "default": "Fil d'Ariane"
+        },
+        {
+          "type": "text",
+          "id": "home_label",
+          "label": "Home label",
+          "default": "Accueil"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "rating_value",
+          "label": "Rating value",
+          "default": "4.7"
+        },
+        {
+          "type": "text",
+          "id": "rating_count",
+          "label": "Rating count text",
+          "default": "200 avis"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "variant_label",
+          "label": "Variant label override",
+          "info": "Leave blank to use the product option name (e.g. Size)."
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "unit_price_text",
+          "label": "Unit price text",
+          "default": "€75.00 par 100 mL"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "add_to_cart_label",
+          "label": "Add to cart button label",
+          "default": "Ajouter au panier"
+        }
+      ]
+    },
+    {
+      "type": "delivery_carousel_slide",
+      "name": "Delivery carousel slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "En stock, livraison estimée Mercredi 25 février."
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Description"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_product_description",
+          "label": "Use product description as content",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p></p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_bottom_border",
+          "label": "Show bottom border",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "trust_badge",
+      "name": "Trust badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Trust text"
+        }
+      ]
+    },
+    {
+      "type": "upsells",
+      "name": "Upsells",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "The current product and sold out products are automatically excluded from the carousel."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "COMPLÉTEZ VOTRE RITUEL"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "info": "Sold out products are excluded automatically.",
+          "limit": 12
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom liquid"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Product Main",
+      "blocks": [
+        {
+          "type": "breadcrumb"
+        },
+        {
+          "type": "title"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "variant_picker"
+        },
+        {
+          "type": "price"
+        },
+        {
+          "type": "buy_buttons"
+        },
+        {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "heading": "Description",
+            "use_product_description": true
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "heading": "Conseils d'utilisation",
+            "content": "<p>Add usage tips in the theme editor.</p>"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingrédients",
+            "content": "<p>Add ingredients in the theme editor.</p>"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "Livraison offerte dès 50€"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "Paiement sécurisé"
+          }
+        },
+        {
+          "type": "trust_badge",
+          "settings": {
+            "text": "Fabriqué en France"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

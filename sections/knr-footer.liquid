@@ -1,0 +1,309 @@
+{{ 'knr-footer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'knr-footer.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<footer
+  id="knr-footer-{{ section.id }}"
+  class="knr-footer"
+  data-section="{{ section.id }}"
+>
+  <div class="knr-footer__container">
+    {%- if section.blocks.size > 0 -%}
+      <div class="knr-footer__columns">
+        {%- assign menu_blocks = section.blocks | where: 'type', 'menu' -%}
+        {%- if menu_blocks.size > 0 -%}
+          <div class="knr-footer__menus" data-knr-footer-menus>
+            {%- for block in menu_blocks -%}
+              <details class="knr-footer__menu-accordion" data-knr-footer-menu {{ block.shopify_attributes }}>
+                <summary class="knr-footer__menu-summary">
+                  {%- if block.settings.heading != blank -%}
+                    <span class="knr-footer__column-heading">{{ block.settings.heading | escape }}</span>
+                  {%- endif -%}
+                  <svg
+                    class="knr-footer__menu-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 12 8"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 1.5L6 6.5L11 1.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </summary>
+
+                {%- if block.settings.menu != blank -%}
+                  <ul class="knr-footer__links">
+                    {%- for link in block.settings.menu.links -%}
+                      <li class="knr-footer__links-item">
+                        <a class="knr-footer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </details>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'about' -%}
+              <div class="knr-footer__column knr-footer__column--about" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="knr-footer__column-heading">{{ block.settings.heading | escape }}</h2>
+                {%- endif -%}
+
+                {%- if block.settings.text != blank -%}
+                  <p class="knr-footer__about-text">{{ block.settings.text | escape }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.badge_image != blank -%}
+                  <div class="knr-footer__badge">
+                    {{
+                      block.settings.badge_image
+                      | image_url: width: 200
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '80, 120, 200',
+                        class: 'knr-footer__badge-image',
+                        alt: block.settings.badge_image.alt | default: block.settings.badge_caption | escape
+                    }}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.badge_caption != blank -%}
+                  <p class="knr-footer__badge-caption">{{ block.settings.badge_caption | escape }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.certificate_label != blank and block.settings.certificate_url != blank -%}
+                  <a class="knr-footer__certificate-link" href="{{ block.settings.certificate_url }}">
+                    {{- block.settings.certificate_label | escape -}}
+                  </a>
+                {%- elsif block.settings.certificate_label != blank -%}
+                  <span class="knr-footer__certificate-link">{{ block.settings.certificate_label | escape }}</span>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.wordmark_image != blank -%}
+      <div class="knr-footer__wordmark">
+        {{
+          section.settings.wordmark_image
+          | image_url: width: 2800
+          | image_tag:
+            loading: 'lazy',
+            widths: '375, 750, 1100, 1440, 2800',
+            sizes: '(min-width: 990px) 1280px, 100vw',
+            class: 'knr-footer__wordmark-image',
+            alt: section.settings.wordmark_image.alt | default: shop.name | escape
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <hr class="knr-footer__separator" aria-hidden="true">
+
+  <div class="knr-footer__container knr-footer__container--bottom">
+    <div class="knr-footer__bottom">
+      <div class="knr-footer__bottom-localization">
+        <button type="button" class="knr-footer__selector" aria-label="Pays">
+          <span>France (€)</span>
+          {% render 'icon-caret' %}
+        </button>
+        <button type="button" class="knr-footer__selector" aria-label="Langue">
+          <span>Français</span>
+          {% render 'icon-caret' %}
+        </button>
+      </div>
+
+      {%- if section.settings.copyright != blank -%}
+        <p class="knr-footer__copyright">{{ section.settings.copyright | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.show_social -%}
+        {%- render 'knr-footer-social', linkedin_url: section.settings.linkedin_url -%}
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "KNR Footer",
+  "tag": "section",
+  "class": "knr-footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f9f7f2"
+    },
+    {
+      "type": "image_picker",
+      "id": "wordmark_image",
+      "label": "Wordmark image"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright",
+      "default": "© 2024 Maison Célestine. Tous droits réservés."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social icons",
+      "default": true,
+      "info": "Facebook, Instagram and TikTok use Theme settings > Social media. LinkedIn URL is set below."
+    },
+    {
+      "type": "url",
+      "id": "linkedin_url",
+      "label": "LinkedIn URL",
+      "info": "Shows the LinkedIn icon in the footer when a URL is added."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing bottom",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Découvrir"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "about",
+      "name": "About column",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "À propos de Maison Célestine"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_image",
+          "label": "Certification badge"
+        },
+        {
+          "type": "text",
+          "id": "badge_caption",
+          "label": "Badge caption",
+          "default": "Certifié COSMOS ORGANIC par ECOCERT Greenlife"
+        },
+        {
+          "type": "text",
+          "id": "certificate_label",
+          "label": "Certificate link label",
+          "default": "Voir le certificat"
+        },
+        {
+          "type": "url",
+          "id": "certificate_url",
+          "label": "Certificate link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Footer",
+      "blocks": [
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "Découvrir"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "Service-client"
+          }
+        },
+        {
+          "type": "menu",
+          "settings": {
+            "heading": "Légal & Transparence"
+          }
+        },
+        {
+          "type": "about",
+          "settings": {
+            "heading": "À propos de Maison Célestine",
+            "text": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace.",
+            "badge_caption": "Certifié COSMOS ORGANIC par ECOCERT Greenlife",
+            "certificate_label": "Voir le certificat"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

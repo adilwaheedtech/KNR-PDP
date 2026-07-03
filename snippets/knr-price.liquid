@@ -1,0 +1,45 @@
+{% comment %}
+  Renders product variant price with optional compare-at and unit price text (knr-product-main scoped).
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - use_variant: {Boolean} Use selected/first variant pricing
+  - unit_price_text: {String} Static unit price line below the price
+{% endcomment %}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price
+  assign money_price = price | money
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+  endif
+-%}
+
+<div class="knr-product-main__price-wrap">
+  <div class="knr-product-main__price{% if compare_at_price > price %} knr-product-main__price--on-sale{% endif %}">
+    {%- if compare_at_price > price -%}
+      <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+    {%- endif -%}
+    <span class="knr-product-main__price-regular">{{ money_price }}</span>
+    {%- if compare_at_price > price -%}
+      <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+      <s class="knr-product-main__price-compare">
+        {%- if settings.currency_code_enabled -%}
+          {{ compare_at_price | money_with_currency }}
+        {%- else -%}
+          {{ compare_at_price | money }}
+        {%- endif -%}
+      </s>
+    {%- endif -%}
+  </div>
+
+  {%- if unit_price_text != blank -%}
+    <p class="knr-product-main__unit-price">{{ unit_price_text }}</p>
+  {%- endif -%}
+</div>

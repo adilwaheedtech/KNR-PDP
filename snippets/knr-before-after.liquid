@@ -1,0 +1,72 @@
+{%- liquid
+  assign before_image = before_image | default: blank
+  assign after_image = after_image | default: blank
+  assign before_label = before_label | default: 'BEFORE'
+  assign after_label = after_label | default: 'AFTER'
+  assign compare_id = compare_id | default: 'knr-before-after'
+-%}
+
+<knr-before-after
+  class="knr-before-after"
+  id="{{ compare_id }}"
+  style="--knr-before-after-position: 50%;"
+>
+  <div class="knr-before-after__media">
+    <div class="knr-before-after__layer knr-before-after__layer--before">
+      {%- if before_image != blank -%}
+        {{
+          before_image
+          | image_url: width: 1280
+          | image_tag:
+            loading: 'lazy',
+            widths: '600, 800, 1280',
+            sizes: '(min-width: 990px) 1280px, calc(100vw - 48px)',
+            class: 'knr-before-after__image',
+            alt: before_image.alt | default: before_label | escape
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'knr-before-after__image knr-before-after__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="knr-before-after__layer knr-before-after__layer--after">
+      {%- if after_image != blank -%}
+        {{
+          after_image
+          | image_url: width: 1280
+          | image_tag:
+            loading: 'lazy',
+            widths: '600, 800, 1280',
+            sizes: '(min-width: 990px) 1280px, calc(100vw - 48px)',
+            class: 'knr-before-after__image',
+            alt: after_image.alt | default: after_label | escape
+        }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'knr-before-after__image knr-before-after__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    {%- if before_label != blank -%}
+      <span class="knr-before-after__label knr-before-after__label--before">{{ before_label | escape }}</span>
+    {%- endif -%}
+
+    {%- if after_label != blank -%}
+      <span class="knr-before-after__label knr-before-after__label--after">{{ after_label | escape }}</span>
+    {%- endif -%}
+
+    <div class="knr-before-after__divider" aria-hidden="true">
+      <span class="knr-before-after__handle">
+        {% render 'knr-icon-before-after-handle', clip_id: compare_id %}
+      </span>
+    </div>
+
+    <input
+      class="knr-before-after__range"
+      type="range"
+      min="0"
+      max="100"
+      value="50"
+      aria-label="{{ 'Compare before and after results' | t | default: 'Compare before and after results' }}"
+    >
+  </div>
+</knr-before-after>

@@ -1,0 +1,92 @@
+/* KNR global layout — 1440px canvas, no horizontal overflow */
+:root {
+  --knr-page-width: 1440px;
+}
+
+.knr-ingredients-section,
+.knr-how-to-use-section,
+.knr-testimonials-section,
+.knr-faq-section,
+.knr-reviews-section,
+.knr-latest-news-section,
+.knr-newsletter-section,
+.knr-reinsurance-section,
+.knr-footer-section {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: var(--knr-page-width);
+  min-width: 0;
+  width: 100%;
+}
+
+.knr-product-main-section {
+  background-color: #f9f7f2;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+.knr-header-section {
+  background-color: #f9f7f2;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+
+.template-product .knr-header-section {
+  background-color: transparent;
+}
+
+.template-product .shopify-section-group-header-group {
+  left: 0;
+  margin: 0;
+  position: fixed;
+  padding: 0;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: 30;
+}
+
+.template-product .shopify-section-group-header-group .header-wrapper,
+.template-product .shopify-section-group-header-group .header-wrapper.gradient,
+.template-product .shopify-section-group-header-group .section-header {
+  background: transparent !important;
+}
+
+.knr-product-main-section,
+.knr-how-to-use-section,
+.knr-testimonials-section,
+.knr-faq-section,
+.knr-reviews-section,
+.knr-latest-news-section,
+.knr-newsletter-section,
+.knr-reinsurance-section,
+.knr-footer-section {
+  overflow-x: clip;
+}
+
+.knr-product-main,
+.knr-how-to-use,
+.knr-testimonials,
+.knr-faq,
+.knr-reviews,
+.knr-latest-news,
+.knr-newsletter,
+.knr-reinsurance,
+.knr-footer {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: var(--knr-page-width);
+  min-width: 0;
+  overflow-x: clip;
+  width: 100%;
+}
+
+.knr-ingredients {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: var(--knr-page-width);
+  min-width: 0;
+  width: 100%;
+}

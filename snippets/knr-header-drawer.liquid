@@ -1,0 +1,103 @@
+<div class="knr-header__drawer" data-knr-header-drawer>
+  <button
+    type="button"
+    class="knr-header__icon-button knr-header__icon-button--menu"
+    aria-label="{{ 'sections.header.menu' | t }}"
+    aria-expanded="false"
+    aria-controls="KnrMenuDrawer-{{ section_id }}"
+    data-knr-menu-toggle
+  >
+    <span class="knr-header__menu-open">{% render 'knr-icon-menu' %}</span>
+    <span class="knr-header__menu-close" hidden>{% render 'icon-close' %}</span>
+  </button>
+
+  <div class="knr-header__drawer-overlay" data-knr-menu-overlay hidden></div>
+
+  <aside
+    id="KnrMenuDrawer-{{ section_id }}"
+    class="knr-header__drawer-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'sections.header.menu' | t }}"
+    aria-hidden="true"
+    tabindex="-1"
+    data-knr-menu-panel
+  >
+    <div class="knr-header__drawer-inner">
+      <div class="knr-header__drawer-head">
+        <button
+          type="button"
+          class="knr-header__drawer-close"
+          aria-label="{{ 'accessibility.close' | t }}"
+          data-knr-menu-close
+        >
+          {% render 'icon-close' %}
+        </button>
+      </div>
+
+      <nav class="knr-header__drawer-nav" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul class="knr-header__drawer-menu" role="list">
+          {%- for link in menu.links -%}
+            <li class="knr-header__drawer-menu-item">
+              {%- if link.links != blank -%}
+                <details class="knr-header__drawer-submenu" id="KnrDetails-menu-{{ section_id }}-{{ forloop.index }}">
+                  <summary class="knr-header__drawer-link knr-header__drawer-link--parent{% if link.child_active %} knr-header__drawer-link--active{% endif %}">
+                    <span>{{ link.title | escape }}</span>
+                    {% render 'icon-caret' %}
+                  </summary>
+                  <div class="knr-header__drawer-submenu-panel">
+                    <ul class="knr-header__drawer-submenu-list" role="list">
+                      {%- for childlink in link.links -%}
+                        <li>
+                          <a
+                            href="{{ childlink.url }}"
+                            class="knr-header__drawer-link knr-header__drawer-link--child{% if childlink.current %} knr-header__drawer-link--active{% endif %}"
+                            {% if childlink.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {{ childlink.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </details>
+              {%- else -%}
+                <a
+                  href="{{ link.url }}"
+                  class="knr-header__drawer-link{% if link.current %} knr-header__drawer-link--active{% endif %}"
+                  {% if link.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {{ link.title | escape }}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="knr-header__drawer-footer">
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="knr-header__drawer-account"
+          >
+            {% render 'knr-icon-account' %}
+            <span>
+              {%- liquid
+                if customer
+                  echo 'customer.account_fallback' | t
+                else
+                  echo 'customer.log_in' | t
+                endif
+              -%}
+            </span>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,506 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "knr-product-main",
+      "blocks": {
+        "breadcrumb": {
+          "type": "breadcrumb",
+          "settings": {
+            "aria_label": "Fil d'Ariane",
+            "home_label": "Accueil"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "rating_value": "4.7",
+            "rating_count": "200 avis"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_label": ""
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "unit_price_text": "€75.00 par 100 mL"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "add_to_cart_label": "Ajouter au panier"
+          }
+        },
+        "delivery-slide-1": {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        "delivery-slide-2": {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        "delivery-slide-3": {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        "delivery-slide-4": {
+          "type": "delivery_carousel_slide",
+          "settings": {
+            "text": "En stock, livraison estimée Mercredi 25 février."
+          }
+        },
+        "accordion-description": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Description",
+            "use_product_description": false,
+            "content": "<p>Formulé à partir de 97 % d'ingrédients d'origine naturelle, ce sérum précieux active les mécanismes naturels de régénération cellulaire.</p>",
+            "show_bottom_border": true
+          }
+        },
+        "accordion-usage": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Bienfaits",
+            "use_product_description": false,
+            "content": "<p>Add usage tips in the theme editor.</p>",
+            "show_bottom_border": true
+          }
+        },
+        "accordion-ingredients": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Ingrédients clés",
+            "use_product_description": false,
+            "content": "<p>Add ingredients in the theme editor.</p>",
+            "show_bottom_border": true
+          }
+        },
+        "accordion_cWkcL9": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Adapté aux peaux",
+            "use_product_description": false,
+            "content": "<p>Add ingredients in the theme editor.</p>",
+            "show_bottom_border": false
+          }
+        },
+        "upsells_mMLtkJ": {
+          "type": "upsells",
+          "settings": {
+            "heading": "COMPLÉTEZ VOTRE RITUEL",
+            "products": [
+              "huile-precieuse",
+              "serum-eclat-1",
+              "creme-regenerante"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb",
+        "title",
+        "description",
+        "variant_picker",
+        "price",
+        "buy_buttons",
+        "delivery-slide-1",
+        "delivery-slide-2",
+        "delivery-slide-3",
+        "delivery-slide-4",
+        "accordion-description",
+        "accordion-usage",
+        "accordion-ingredients",
+        "accordion_cWkcL9",
+        "upsells_mMLtkJ"
+      ],
+      "settings": {}
+    },
+    "knr_ingredients": {
+      "type": "knr-ingredients",
+      "settings": {
+        "image_desktop": "shopify://shop_images/Product_Image.png",
+        "image_mobile": "shopify://shop_images/Image.png",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "eyebrow": "Notre engagement pour une beauté régénérée",
+        "quote": "<p>Fusionnant l'huile de rosier muscat, le rétinol végétal et l'extrait de cactus, notre sérum pénètre en profondeur pour stimuler le renouvellement cellulaire, atténuer les rides et redonner à la peau son éclat et sa fermeté naturels.</p>",
+        "author": "Sophie M.",
+        "product": "serum-precieux-regenerant-1",
+        "add_to_cart_label": "Ajouter au panier"
+      }
+    },
+    "knr_how_to_use_tyAdRr": {
+      "type": "knr-how-to-use",
+      "blocks": {
+        "step_BBabBJ": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Product_Image_Container.png",
+            "title": "Régénérer & Lisser",
+            "text": "Concentré de pureté active. Huile végétale aux propriétés anti-oxydantes puissantes pour un éclat retrouvé.",
+            "link_label": "Lire plus",
+            "link_url": "#"
+          }
+        },
+        "step_MLXYmk": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Product_Image_Container_168a6a04-0c2c-4a21-a870-b333b68ec0e1.png",
+            "title": "Découvrir",
+            "text": "Éclat et uniformité retrouvés. Cible les taches et les irrégularités de grain de peau.",
+            "link_label": "Lire plus",
+            "link_url": "#"
+          }
+        },
+        "step_FpAUty": {
+          "type": "step",
+          "settings": {
+            "image": "shopify://shop_images/Product_Image_Container_b78a90a4-f6fd-48c7-ac42-3058638e0e4e.png",
+            "title": "Découvrir",
+            "text": "Fermeté et nutrition intense. Répare la barrière cutanée et lisse les contours du visage.",
+            "link_label": "Lire plus",
+            "link_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "step_BBabBJ",
+        "step_MLXYmk",
+        "step_FpAUty"
+      ],
+      "name": "KNR How to use",
+      "settings": {
+        "heading": "How to use",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "knr_testimonials_ica3mk": {
+      "type": "knr-testimonials",
+      "blocks": {
+        "review_w8w4px": {
+          "type": "review",
+          "settings": {
+            "before_image": "shopify://shop_images/Gemini_Generated_Image_dcn66odcn66odcn6.png",
+            "after_image": "shopify://shop_images/897766d4a5625fbe47da1a9c8df1e8f9b3f4442a.jpg",
+            "before_label": "BEFORE",
+            "after_label": "AFTER",
+            "rating": 5,
+            "author": "Clara T.",
+            "quote": "J'utilise ce sérum depuis trois mois et la différence est saisissante. Mes rides d'expression se sont considérablement atténuées et mon teint a retrouvé une luminosité que je n'avais plus depuis des années. Une texture soyeuse qui pénètre instantanément. Je ne peux plus m'en passer."
+          }
+        },
+        "review_XcDkzw": {
+          "type": "review",
+          "settings": {
+            "before_image": "shopify://shop_images/Product_Image_Container_168a6a04-0c2c-4a21-a870-b333b68ec0e1.png",
+            "after_image": "shopify://shop_images/Product_Image_Container_b78a90a4-f6fd-48c7-ac42-3058638e0e4e.png",
+            "before_label": "BEFORE",
+            "after_label": "AFTER",
+            "rating": 5,
+            "author": "Clara T.",
+            "quote": "J'utilise ce sérum depuis trois mois et la différence est saisissante. Mes rides d'expression se sont considérablement atténuées et mon teint a retrouvé une luminosité que je n'avais plus depuis des années. Une texture soyeuse qui pénètre instantanément. Je ne peux plus m'en passer."
+          }
+        }
+      },
+      "block_order": [
+        "review_w8w4px",
+        "review_XcDkzw"
+      ],
+      "name": "KNR Testimonials",
+      "settings": {
+        "heading": "Ce que disent nos clientes",
+        "description": "<p>Des transformations visibles dès 4 semaines. Nos clientes témoignent d'une peau visiblement régénérée, plus ferme et lumineuse.</p>",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "knr_faq_EiPiUg": {
+      "type": "knr-faq",
+      "blocks": {
+        "question_xghUTp": {
+          "type": "question",
+          "settings": {
+            "question": "Comment utiliser ?",
+            "answer": "<p>Appliquez 3 à 5 gouttes le soir sur visage et cou préalablement nettoyés. Massez délicatement en mouvements ascendants jusqu'à absorption complète. Peut s'utiliser seul ou sous votre crème habituelle.</p>"
+          }
+        },
+        "question_ENVjTi": {
+          "type": "question",
+          "settings": {
+            "question": "Quand voir les effets ?",
+            "answer": "<p>Appliquez 3 à 5 gouttes le soir sur visage et cou préalablement nettoyés. Massez délicatement en mouvements ascendants jusqu'à absorption complète. Peut s'utiliser seul ou sous votre crème habituelle.</p>"
+          }
+        },
+        "question_h9GqAD": {
+          "type": "question",
+          "settings": {
+            "question": "Convient-il à tous ?",
+            "answer": "<p>Appliquez 3 à 5 gouttes le soir sur visage et cou préalablement nettoyés. Massez délicatement en mouvements ascendants jusqu'à absorption complète. Peut s'utiliser seul ou sous votre crème habituelle.</p>"
+          }
+        },
+        "question_wU8qRp": {
+          "type": "question",
+          "settings": {
+            "question": "Est-il naturel ?",
+            "answer": "<p>Appliquez 3 à 5 gouttes le soir sur visage et cou préalablement nettoyés. Massez délicatement en mouvements ascendants jusqu'à absorption complète. Peut s'utiliser seul ou sous votre crème habituelle.</p>"
+          }
+        },
+        "question_jjpXbq": {
+          "type": "question",
+          "settings": {
+            "question": "Peut-on l'associer ?",
+            "answer": "<p>Appliquez 3 à 5 gouttes le soir sur visage et cou préalablement nettoyés. Massez délicatement en mouvements ascendants jusqu'à absorption complète. Peut s'utiliser seul ou sous votre crème habituelle.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_xghUTp",
+        "question_ENVjTi",
+        "question_h9GqAD",
+        "question_wU8qRp",
+        "question_jjpXbq"
+      ],
+      "name": "KNR FAQ",
+      "settings": {
+        "heading": "Questions fréquentes",
+        "open_first_item": true,
+        "padding_top": 40,
+        "padding_bottom": 80
+      }
+    },
+    "knr_reviews_XGixFM": {
+      "type": "knr-reviews",
+      "blocks": {
+        "review_Hyqd3K": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "09/02/26",
+            "author": "Mathilde S",
+            "verified": true,
+            "title": "Après usage d'1 mois",
+            "body": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+          }
+        },
+        "review_rieerY": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "09/02/26",
+            "author": "Mathilde S",
+            "verified": true,
+            "title": "Après usage d'1 mois",
+            "body": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+          }
+        },
+        "review_RX7EhU": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "09/02/26",
+            "author": "Mathilde S",
+            "verified": true,
+            "title": "Après usage d'1 mois",
+            "body": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+          }
+        },
+        "review_LgfLP6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "09/02/26",
+            "author": "Mathilde S",
+            "verified": true,
+            "title": "Après usage d'1 mois",
+            "body": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+          }
+        }
+      },
+      "block_order": [
+        "review_Hyqd3K",
+        "review_rieerY",
+        "review_RX7EhU",
+        "review_LgfLP6"
+      ],
+      "name": "KNR Reviews",
+      "settings": {
+        "heading": "Avis clients",
+        "rating_score_tenths": 47,
+        "rating_average": "4.7 sur 5",
+        "review_count": 200,
+        "review_count_label": "Basé sur [count] avis",
+        "count_5": 32,
+        "count_4": 10,
+        "count_3": 5,
+        "count_2": 6,
+        "count_1": 1,
+        "write_review_label": "Écrire un avis",
+        "write_review_url": "",
+        "ask_question_label": "Poser une question",
+        "ask_question_url": "",
+        "filter_label": "Filtrer",
+        "verified_label": "VÉRIFIÉ",
+        "load_more_label": "Charger plus",
+        "reviews_per_page": 3,
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    },
+    "knr_latest_news_iniMxY": {
+      "type": "knr-latest-news",
+      "blocks": {
+        "article_zcpJkt": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/11db250722d728bf5a034cdba54ed0847b8f1da5.png",
+            "category": "L'origine",
+            "title": "Fondée en 2012dans les Alpes",
+            "excerpt": "Maison Célestine est née de la passion d'une botaniste pour les plantes alpines et leurs propriétés régénérantes exceptionnelles.",
+            "link_url": ""
+          }
+        },
+        "article_LwpCXi": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/e3553e73e3279eaf2095f469891b489e7bfe6394.png",
+            "category": "La formule",
+            "title": "12 ingrédientsactifs sélectionnés",
+            "excerpt": "Chaque ingrédient est sourcé chez des producteurs engagés : huile de rosier muscat, rétinol végétal, extrait de cactus Cactaceae.",
+            "link_url": ""
+          }
+        },
+        "article_BB9Hpq": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/Product_Image_Container_2cc11e30-283e-4555-af63-0716c3f5cb99.png",
+            "category": "L'expertise",
+            "title": "15 ans derecherche en lab",
+            "excerpt": "Notre laboratoire indépendant teste chaque formule sur des panels de peaux diverses, garantissant efficacité et tolérance.",
+            "link_url": ""
+          }
+        },
+        "article_ceEKTA": {
+          "type": "article",
+          "settings": {
+            "image": "shopify://shop_images/Product_Image_Container_6df9f3db-625c-4ab7-b725-61ac579359cb.png",
+            "category": "L'engagement",
+            "title": "97 % naturel certifié",
+            "excerpt": "Emballages recyclables, formules biodégradables, compensation carbone intégrale. Beauté responsable, du champ au flacon.",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "article_zcpJkt",
+        "article_LwpCXi",
+        "article_BB9Hpq",
+        "article_ceEKTA"
+      ],
+      "name": "KNR Latest news",
+      "settings": {
+        "heading": "Latest news",
+        "show_view_all": true,
+        "view_all_label": "Voir tous les articles",
+        "view_all_url": "#",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "knr_newsletter_T8B7kz": {
+      "type": "knr-newsletter",
+      "name": "KNR Newsletter",
+      "settings": {
+        "image": "shopify://shop_images/Reinsurance_Image.jpg",
+        "heading": "L'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines.",
+        "heading_mobile": "Sérum précieux régénérant — l'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines.",
+        "email_placeholder": "E-mail",
+        "button_label": "S'inscrire",
+        "success_message": "Merci pour votre inscription.",
+        "disclaimer": "Formule brevetée, testée dermatologiquement, 97 % d'ingrédients d'origine naturelle.",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "knr_reinsurance_jFXUCg": {
+      "type": "knr-reinsurance",
+      "blocks": {
+        "item_RUgcVK": {
+          "type": "item",
+          "settings": {
+            "title": "Livraison offerte",
+            "text": "<p>Livraison offerte</p><p>dès 60 € d'achat</p><p>en France métropolitaine.</p>"
+          }
+        },
+        "item_EtFBPJ": {
+          "type": "item",
+          "settings": {
+            "title": "Retours gratuits",
+            "text": "<p>Retours acceptés<br/>jusqu'à 30 jours<br/>après réception.</p>"
+          }
+        },
+        "item_xKqt6E": {
+          "type": "item",
+          "settings": {
+            "title": "Paiement sécurisé",
+            "text": "<p>Paiement 100 % sécurisé<br/>par carte bancaire,<br/>PayPal ou virement.</p>"
+          }
+        },
+        "item_c6iCbN": {
+          "type": "item",
+          "settings": {
+            "title": "Service client",
+            "text": "<p>Du lundi au vendredi<br/>de 9h à 18h par email<br/>et téléphone.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_RUgcVK",
+        "item_EtFBPJ",
+        "item_xKqt6E",
+        "item_c6iCbN"
+      ],
+      "name": "KNR Reinsurance",
+      "settings": {
+        "background_color": "#dcd5c3",
+        "padding_top": 80,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "knr_ingredients",
+    "knr_how_to_use_tyAdRr",
+    "knr_testimonials_ica3mk",
+    "knr_faq_EiPiUg",
+    "knr_reviews_XGixFM",
+    "knr_latest_news_iniMxY",
+    "knr_newsletter_T8B7kz",
+    "knr_reinsurance_jFXUCg"
+  ]
+}

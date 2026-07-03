@@ -1,0 +1,10 @@
+{%- if product.tags.size > 0 -%}
+  <div
+    class="knr-product-main__tag-list{% if modifier_class != blank %} {{ modifier_class }}{% endif %}"
+    aria-label="Product tags"
+  >
+    {%- for tag in product.tags -%}
+      <span class="knr-product-main__tag">{{ tag | escape }}</span>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

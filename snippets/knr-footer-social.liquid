@@ -1,0 +1,37 @@
+<ul class="knr-footer__social-list">
+  {%- if settings.social_facebook_link != blank -%}
+    <li class="knr-footer__social-item">
+      <a href="{{ settings.social_facebook_link }}" class="knr-footer__social-link">
+        {%- render 'knr-icon-facebook' -%}
+        <span class="visually-hidden">{{ 'general.social.links.facebook' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_instagram_link != blank -%}
+    <li class="knr-footer__social-item">
+      <a href="{{ settings.social_instagram_link }}" class="knr-footer__social-link">
+        {%- render 'knr-icon-instagram' -%}
+        <span class="visually-hidden">{{ 'general.social.links.instagram' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if settings.social_tiktok_link != blank -%}
+    <li class="knr-footer__social-item">
+      <a href="{{ settings.social_tiktok_link }}" class="knr-footer__social-link">
+        {%- render 'knr-icon-tiktok' -%}
+        <span class="visually-hidden">{{ 'general.social.links.tiktok' | t }}</span>
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- if linkedin_url != blank -%}
+    <li class="knr-footer__social-item">
+      <a href="{{ linkedin_url }}" class="knr-footer__social-link">
+        {%- render 'knr-icon-linkedin' -%}
+        <span class="visually-hidden">LinkedIn</span>
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

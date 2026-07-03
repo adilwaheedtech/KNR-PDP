@@ -1,0 +1,56 @@
+{% comment %}
+  Upsell product card for knr-product-main.
+
+  Accepts:
+  - upsell_product: {Object} Product Liquid object
+{% endcomment %}
+{%- liquid
+  assign upsell_variant = upsell_product.selected_or_first_available_variant
+  if upsell_variant.price == 0
+    assign upsell_price = '00.00€'
+  else
+    assign upsell_price = upsell_variant.price | money
+    if settings.currency_code_enabled
+      assign upsell_price = upsell_variant.price | money_with_currency
+    endif
+  endif
+-%}
+
+<article class="knr-product-main__upsell-card">
+  <div class="knr-product-main__upsell-media">
+    <a class="knr-product-main__upsell-media-link" href="{{ upsell_product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if upsell_product.featured_media -%}
+        {{
+          upsell_product.featured_media
+          | image_url: width: 400
+          | image_tag:
+            loading: 'lazy',
+            widths: '160, 320',
+            sizes: '159px',
+            class: 'knr-product-main__upsell-image',
+            alt: upsell_product.featured_media.alt | default: upsell_product.title | escape
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'knr-product-main__upsell-image knr-product-main__upsell-image--placeholder' }}
+      {%- endif -%}
+    </a>
+
+    <button
+      type="button"
+      class="knr-product-main__upsell-add"
+      data-variant-id="{{ upsell_variant.id }}"
+      aria-label="{{ 'products.product.add_to_cart' | t }}: {{ upsell_product.title | escape }}"
+      {% unless upsell_variant.available %}disabled{% endunless %}
+    >
+      <span class="knr-product-main__upsell-add-icon" aria-hidden="true"></span>
+      <span class="knr-product-main__upsell-add-spinner" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="knr-product-main__upsell-meta">
+    <a class="knr-product-main__upsell-title" href="{{ upsell_product.url }}">
+      {{- upsell_product.title | escape -}}
+    </a>
+    <span class="knr-product-main__upsell-price">{{ upsell_price }}</span>
+  </div>
+</article>

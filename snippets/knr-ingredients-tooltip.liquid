@@ -1,0 +1,134 @@
+{% comment %}
+  Product tooltip for knr-ingredients section.
+
+  Accepts:
+  - tooltip_product: {Object} Product Liquid object
+  - section: {Object} Section Liquid object
+  - add_to_cart_label: {String} ATC button label
+{% endcomment %}
+{%- liquid
+  assign selected_variant = tooltip_product.selected_or_first_available_variant
+  assign product_form_id = 'knr-ingredients-form-' | append: section.id
+  assign variants_available_arr = tooltip_product.variants | map: 'available'
+  assign variants_option1_arr = tooltip_product.variants | map: 'option1'
+  assign variants_option2_arr = tooltip_product.variants | map: 'option2'
+  assign variants_option3_arr = tooltip_product.variants | map: 'option3'
+-%}
+
+<knr-ingredients-tooltip class="knr-ingredients__tooltip" data-section="{{ section.id }}">
+  {%- form 'product', tooltip_product, id: product_form_id, class: 'knr-ingredients__tooltip-form', novalidate: 'novalidate' -%}
+    <input
+      type="hidden"
+      name="id"
+      value="{{ selected_variant.id }}"
+      {% unless selected_variant.available %}disabled{% endunless %}
+    >
+    <input type="hidden" name="quantity" value="1">
+
+    <div class="knr-ingredients__tooltip-media">
+      <a href="{{ tooltip_product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if tooltip_product.featured_media -%}
+          {{
+            tooltip_product.featured_media
+            | image_url: width: 200
+            | image_tag:
+              loading: 'lazy',
+              widths: '72, 144',
+              sizes: '72px',
+              class: 'knr-ingredients__tooltip-image',
+              alt: tooltip_product.featured_media.alt | default: tooltip_product.title | escape
+          }}
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'knr-ingredients__tooltip-image knr-ingredients__tooltip-image--placeholder' }}
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="knr-ingredients__tooltip-details">
+      <a class="knr-ingredients__tooltip-title" href="{{ tooltip_product.url }}">
+        {{- tooltip_product.title | escape -}}
+      </a>
+
+      {%- unless tooltip_product.has_only_default_variant -%}
+        <div class="knr-ingredients__tooltip-variants">
+          {%- for option in tooltip_product.options_with_values -%}
+            <div
+              class="knr-ingredients__tooltip-variant-options"
+              role="group"
+              aria-label="{{ option.name | escape }}"
+            >
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign option_disabled = true
+
+                  for option1_name in variants_option1_arr
+                    case option.position
+                      when 1
+                        if variants_option1_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                          assign option_disabled = false
+                        endif
+                      when 2
+                        if option1_name == selected_variant.option1 and variants_option2_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                          assign option_disabled = false
+                        endif
+                      when 3
+                        if option1_name == selected_variant.option1 and variants_option2_arr[forloop.index0] == selected_variant.option2 and variants_option3_arr[forloop.index0] == value and variants_available_arr[forloop.index0]
+                          assign option_disabled = false
+                        endif
+                    endcase
+                  endfor
+                -%}
+                <button
+                  type="button"
+                  class="knr-ingredients__tooltip-variant{% if option.selected_value == value %} knr-ingredients__tooltip-variant--selected{% endif %}{% if option_disabled %} knr-ingredients__tooltip-variant--disabled{% endif %}"
+                  data-option-index="{{ option.position | minus: 1 }}"
+                  data-option-value="{{ value | escape }}"
+                  {% if option_disabled %}disabled{% endif %}
+                >
+                  {{ value }}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        <script type="application/json" data-variants>
+          [
+            {%- for variant in tooltip_product.variants -%}
+              {
+                "id": {{ variant.id }},
+                "available": {{ variant.available }},
+                "options": {{ variant.options | json }},
+                "price_money": {{ variant.price | money | json }}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        </script>
+      {%- endunless -%}
+
+      <p class="knr-ingredients__tooltip-price" data-price>
+        {%- if settings.currency_code_enabled -%}
+          {{ selected_variant.price | money_with_currency }}
+        {%- else -%}
+          {{ selected_variant.price | money }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    <button
+      type="submit"
+      name="add"
+      class="knr-ingredients__tooltip-submit"
+      data-available-label="{{ add_to_cart_label | escape }}"
+      data-sold-out-label="{{ 'products.product.sold_out' | t | escape }}"
+      {% unless selected_variant.available %}disabled{% endunless %}
+    >
+      <span class="knr-ingredients__tooltip-submit-label">
+        {%- if selected_variant.available -%}
+          {{ add_to_cart_label }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </span>
+    </button>
+  {%- endform -%}
+</knr-ingredients-tooltip>

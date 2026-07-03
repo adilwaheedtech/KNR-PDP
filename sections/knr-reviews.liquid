@@ -1,0 +1,437 @@
+{{ 'knr-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign count_5 = section.settings.count_5 | default: 0
+  assign count_4 = section.settings.count_4 | default: 0
+  assign count_3 = section.settings.count_3 | default: 0
+  assign count_2 = section.settings.count_2 | default: 0
+  assign count_1 = section.settings.count_1 | default: 0
+  assign total_reviews = count_5 | plus: count_4 | plus: count_3 | plus: count_2 | plus: count_1
+
+  if section.settings.review_count != blank
+    assign display_count = section.settings.review_count
+  elsif total_reviews > 0
+    assign display_count = total_reviews
+  else
+    assign display_count = section.blocks.size
+  endif
+
+  assign rating_tenths = section.settings.rating_score_tenths | default: 47
+  assign rating_whole = rating_tenths | divided_by: 10
+  assign rating_partial_width = rating_tenths | modulo: 10 | times: 10
+  assign rating_next_star = rating_whole | plus: 1
+  assign rating_has_partial = false
+  if rating_partial_width > 0 and rating_whole < 5
+    assign rating_has_partial = true
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="knr-reviews-{{ section.id }}"
+  class="knr-reviews"
+  data-section="{{ section.id }}"
+>
+  <div class="knr-reviews__container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="knr-reviews__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="knr-reviews__inner">
+      <knr-reviews data-per-page="{{ section.settings.reviews_per_page }}">
+      <div class="knr-reviews__summary">
+        <div class="knr-reviews__summary-score">
+          <div class="knr-reviews__summary-rating">
+            <span class="knr-reviews__summary-stars" aria-hidden="true">
+              {%- for i in (1..5) -%}
+                {%- if i <= rating_whole -%}
+                  {% render 'knr-icon-star' %}
+                {%- elsif i == rating_next_star -%}
+                  {%- if rating_has_partial -%}
+                  <span class="knr-reviews__star-partial" style="--knr-reviews-star-partial: {{ rating_partial_width }}%;">
+                    <span class="knr-reviews__star-partial-fill">
+                      {% render 'knr-icon-star' %}
+                    </span>
+                    <span class="knr-reviews__star-partial-empty knr-reviews__star--empty" aria-hidden="true">
+                      {% render 'knr-icon-star' %}
+                    </span>
+                  </span>
+                  {%- else -%}
+                    <span class="knr-reviews__star--empty">{% render 'knr-icon-star' %}</span>
+                  {%- endif -%}
+                {%- else -%}
+                  <span class="knr-reviews__star--empty">{% render 'knr-icon-star' %}</span>
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+
+            {%- if section.settings.rating_average != blank -%}
+              <span class="knr-reviews__summary-average">{{ section.settings.rating_average | escape }}</span>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.review_count_label != blank -%}
+            <p class="knr-reviews__summary-count">
+              {{- section.settings.review_count_label | replace: '[count]', display_count | escape -}}
+            </p>
+          {%- endif -%}
+        </div>
+
+        <div class="knr-reviews__distribution">
+          {%- assign star_levels = '5,4,3,2,1' | split: ',' -%}
+          {%- for level in star_levels -%}
+            {%- case level -%}
+              {%- when '5' -%}
+                {%- assign level_count = count_5 -%}
+              {%- when '4' -%}
+                {%- assign level_count = count_4 -%}
+              {%- when '3' -%}
+                {%- assign level_count = count_3 -%}
+              {%- when '2' -%}
+                {%- assign level_count = count_2 -%}
+              {%- when '1' -%}
+                {%- assign level_count = count_1 -%}
+            {%- endcase -%}
+
+            {%- if total_reviews > 0 -%}
+              {%- assign bar_percent = level_count | times: 100.0 | divided_by: total_reviews -%}
+            {%- else -%}
+              {%- assign bar_percent = 0 -%}
+            {%- endif -%}
+
+            <div class="knr-reviews__distribution-row">
+              <span class="knr-reviews__distribution-stars" aria-hidden="true">
+                {%- assign level_number = level | plus: 0 -%}
+                {%- for i in (1..5) -%}
+                  {%- if i <= level_number -%}
+                    {% render 'knr-icon-star' %}
+                  {%- else -%}
+                    <span class="knr-reviews__star--empty">{% render 'knr-icon-star' %}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </span>
+
+              <span class="knr-reviews__bar-track">
+                <span class="knr-reviews__bar-fill" style="width: {{ bar_percent }}%;"></span>
+              </span>
+
+              <span class="knr-reviews__distribution-count">{{ level_count }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="knr-reviews__actions">
+          {%- if section.settings.write_review_label != blank -%}
+            {%- if section.settings.write_review_url != blank -%}
+              <a class="knr-reviews__button knr-reviews__button--primary" href="{{ section.settings.write_review_url }}">
+                {{- section.settings.write_review_label | escape -}}
+              </a>
+            {%- else -%}
+              <span class="knr-reviews__button knr-reviews__button--primary">
+                {{- section.settings.write_review_label | escape -}}
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if section.settings.ask_question_label != blank -%}
+            {%- if section.settings.ask_question_url != blank -%}
+              <a class="knr-reviews__button" href="{{ section.settings.ask_question_url }}">
+                {{- section.settings.ask_question_label | escape -}}
+              </a>
+            {%- else -%}
+              <span class="knr-reviews__button">
+                {{- section.settings.ask_question_label | escape -}}
+              </span>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="knr-reviews__toolbar">
+          <button type="button" class="knr-reviews__filter">
+            <svg
+              class="knr-reviews__filter-icon"
+              aria-hidden="true"
+              focusable="false"
+              width="15"
+              height="10"
+              viewBox="0 0 15 10"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M2.64999 4.8999H11.65M0.399994 0.399902H13.9M4.89999 9.3999H9.39999" stroke="currentColor" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ section.settings.filter_label | escape }}</span>
+          </button>
+        </div>
+
+        <div class="knr-reviews__list">
+          {%- for block in section.blocks -%}
+            <article class="knr-reviews__item" {{ block.shopify_attributes }}>
+              <div class="knr-reviews__item-top">
+                {%- assign item_rating = block.settings.rating | default: 5 | plus: 0 -%}
+                {%- if item_rating > 0 -%}
+                  <span class="knr-reviews__item-stars" aria-label="{{ item_rating }} out of 5 stars">
+                    {%- for i in (1..item_rating) -%}
+                      {% render 'knr-icon-star' %}
+                    {%- endfor -%}
+                  </span>
+                {%- endif -%}
+
+                {%- if block.settings.date != blank -%}
+                  <p class="knr-reviews__item-date">{{ block.settings.date | escape }}</p>
+                {%- endif -%}
+              </div>
+
+              <div class="knr-reviews__item-meta">
+                {%- if block.settings.author != blank -%}
+                  <p class="knr-reviews__item-author">{{ block.settings.author | escape }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.verified and section.settings.verified_label != blank -%}
+                  <span class="knr-reviews__verified">{{ section.settings.verified_label | escape }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="knr-reviews__item-title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+
+              {%- if block.settings.body != blank -%}
+                <p class="knr-reviews__item-body">{{ block.settings.body | escape }}</p>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {%- if section.blocks.size > section.settings.reviews_per_page and section.settings.load_more_label != blank -%}
+          <div class="knr-reviews__footer">
+            <button type="button" class="knr-reviews__button knr-reviews__load-more" data-reviews-load-more>
+              {{ section.settings.load_more_label | escape }}
+            </button>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+      </knr-reviews>
+    </div>
+  </div>
+
+  <script src="{{ 'knr-reviews.js' | asset_url }}"></script>
+</section>
+
+{% schema %}
+{
+  "name": "KNR Reviews",
+  "tag": "section",
+  "class": "knr-reviews-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Avis clients"
+    },
+    {
+      "type": "number",
+      "id": "rating_score_tenths",
+      "label": "Average rating score (tenths)",
+      "default": 47,
+      "info": "47 = 4.7 stars. Use whole number only (e.g. 50 = 5.0)."
+    },
+    {
+      "type": "text",
+      "id": "rating_average",
+      "label": "Average rating text",
+      "default": "4.7 sur 5"
+    },
+    {
+      "type": "number",
+      "id": "review_count",
+      "label": "Total review count",
+      "default": 200
+    },
+    {
+      "type": "text",
+      "id": "review_count_label",
+      "label": "Review count label",
+      "default": "Basé sur [count] avis",
+      "info": "Use [count] for the total number."
+    },
+    {
+      "type": "number",
+      "id": "count_5",
+      "label": "5 star count",
+      "default": 32
+    },
+    {
+      "type": "number",
+      "id": "count_4",
+      "label": "4 star count",
+      "default": 10
+    },
+    {
+      "type": "number",
+      "id": "count_3",
+      "label": "3 star count",
+      "default": 5
+    },
+    {
+      "type": "number",
+      "id": "count_2",
+      "label": "2 star count",
+      "default": 6
+    },
+    {
+      "type": "number",
+      "id": "count_1",
+      "label": "1 star count",
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "write_review_label",
+      "label": "Write review button",
+      "default": "Écrire un avis"
+    },
+    {
+      "type": "url",
+      "id": "write_review_url",
+      "label": "Write review link"
+    },
+    {
+      "type": "text",
+      "id": "ask_question_label",
+      "label": "Ask question button",
+      "default": "Poser une question"
+    },
+    {
+      "type": "url",
+      "id": "ask_question_url",
+      "label": "Ask question link"
+    },
+    {
+      "type": "text",
+      "id": "filter_label",
+      "label": "Filter label",
+      "default": "Filtrer"
+    },
+    {
+      "type": "text",
+      "id": "verified_label",
+      "label": "Verified badge",
+      "default": "VÉRIFIÉ"
+    },
+    {
+      "type": "text",
+      "id": "load_more_label",
+      "label": "Load more button",
+      "default": "Charger plus"
+    },
+    {
+      "type": "range",
+      "id": "reviews_per_page",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "Reviews shown initially",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "default": "09/02/26"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Mathilde S"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Après usage d'1 mois"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Review",
+          "default": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Reviews",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,181 @@
+{%- liquid
+  assign tooltip_product = section.settings.product
+  assign desktop_image = section.settings.image_desktop
+  assign mobile_image = section.settings.image_mobile | default: desktop_image
+-%}
+
+{{ 'knr-ingredients.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #knr-ingredients-{{ section.id }} {
+    --knr-ingredients-section-spacing-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    --knr-ingredients-section-spacing-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    #knr-ingredients-{{ section.id }} {
+      --knr-ingredients-section-spacing-top: {{ section.settings.padding_top }}px;
+      --knr-ingredients-section-spacing-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="knr-ingredients-{{ section.id }}"
+  class="knr-ingredients"
+  data-section="{{ section.id }}"
+>
+  <div class="knr-ingredients__inner">
+    <div class="knr-ingredients__media" aria-hidden="true">
+      {%- if desktop_image != blank or mobile_image != blank -%}
+        <picture class="knr-ingredients__picture">
+          {%- if desktop_image != blank -%}
+            <source
+              media="(min-width: 990px)"
+              srcset="
+                {{ desktop_image | image_url: width: 1200 }} 1200w,
+                {{ desktop_image | image_url: width: 1800 }} 1800w,
+                {{ desktop_image | image_url: width: 2400 }} 2400w
+              "
+              sizes="100vw"
+            >
+          {%- endif -%}
+          {%- if mobile_image != blank -%}
+            {{
+              mobile_image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                widths: '600, 800, 1000, 1200',
+                sizes: '100vw',
+                class: 'knr-ingredients__bg-image',
+                alt: ''
+            }}
+          {%- elsif desktop_image != blank -%}
+            {{
+              desktop_image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                widths: '600, 800, 1000, 1200',
+                sizes: '100vw',
+                class: 'knr-ingredients__bg-image',
+                alt: ''
+            }}
+          {%- endif -%}
+        </picture>
+      {%- else -%}
+        <div class="knr-ingredients__bg-placeholder"></div>
+      {%- endif -%}
+    </div>
+
+    <div class="knr-ingredients__container">
+    <div class="knr-ingredients__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="knr-ingredients__eyebrow">
+          <p class="knr-ingredients__eyebrow-text">{{ section.settings.eyebrow | escape }}</p>
+          <span class="knr-ingredients__eyebrow-line" aria-hidden="true"></span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.quote != blank or section.settings.author != blank -%}
+        <div class="knr-ingredients__quote">
+          {%- if section.settings.quote != blank -%}
+            <div class="knr-ingredients__quote-text rte">
+              {{ section.settings.quote }}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.author != blank -%}
+            <p class="knr-ingredients__quote-author">{{ section.settings.author | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if tooltip_product != blank -%}
+      {% render 'knr-ingredients-tooltip',
+        tooltip_product: tooltip_product,
+        section: section,
+        add_to_cart_label: section.settings.add_to_cart_label
+      %}
+    {%- endif -%}
+    </div>
+  </div>
+
+  <script src="{{ 'knr-ingredients.js' | asset_url }}" defer="defer"></script>
+</section>
+
+{% schema %}
+{
+  "name": "KNR Ingredients",
+  "tag": "section",
+  "class": "knr-ingredients-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Background image (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Background image (mobile)",
+      "info": "Optional. Uses the desktop image when empty."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing bottom",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Notre engagement pour une beauté régénérée"
+    },
+    {
+      "type": "richtext",
+      "id": "quote",
+      "label": "Quote",
+      "default": "<p>Fusionnant l'huile de rosier muscat, le rétinol végétal et l'extrait de cactus, notre sérum pénètre en profondeur pour stimuler le renouvellement cellulaire, atténuer les rides et redonner à la peau son éclat et sa fermeté naturels.</p>"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "Author",
+      "default": "Sophie M."
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product tooltip"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_label",
+      "label": "Add to cart button label",
+      "default": "Ajouter au panier"
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Ingredients"
+    }
+  ]
+}
+{% endschema %}

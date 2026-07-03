@@ -1,0 +1,117 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "knr_footer_pjKLEy": {
+      "type": "knr-footer",
+      "blocks": {
+        "menu_WQ8TFB": {
+          "type": "menu",
+          "settings": {
+            "heading": "Découvrir",
+            "menu": "d-couvrir"
+          }
+        },
+        "menu_6VHqMV": {
+          "type": "menu",
+          "settings": {
+            "heading": "Service-client",
+            "menu": "service-client"
+          }
+        },
+        "menu_ChjYdE": {
+          "type": "menu",
+          "settings": {
+            "heading": "Légal & Transparence",
+            "menu": "l-gal-transparence"
+          }
+        },
+        "about_gi9MPA": {
+          "type": "about",
+          "settings": {
+            "heading": "À propos de Maison Célestine",
+            "text": "Maison Célestine est une marque de soins anti-âge haut de gamme formulée autour d'actifs rares et certifiés biologiques, guidée par une expertise médicale et un rituel simple, précis et efficace.",
+            "badge_image": "shopify://shop_images/Calque_1_963b9077-1852-4129-9e45-2bb4dfa1bcf1.png",
+            "badge_caption": "Certifié COSMOS ORGANIC par ECOCERT Greenlife",
+            "certificate_label": "Voir le certificat",
+            "certificate_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "menu_WQ8TFB",
+        "menu_6VHqMV",
+        "menu_ChjYdE",
+        "about_gi9MPA"
+      ],
+      "name": "KNR Footer",
+      "settings": {
+        "background_color": "#f9f7f2",
+        "wordmark_image": "shopify://shop_images/Union.png",
+        "copyright": "© 2026 Maison Célestine. Tous droits réservés.",
+        "show_social": true,
+        "linkedin_url": "#",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "55172ef6-3a6a-4cfa-b790-88739b47891f": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick links",
+            "menu": "main-menu"
+          }
+        },
+        "6e0c08d4-cd4c-439c-b5e2-a483bba29ec2": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "f95fe295-fbc2-4d2b-a952-72670c2ab328": {
+          "type": "text",
+          "settings": {
+            "heading": "Resources",
+            "subtext": "<ul><li><a href=\"https://shopify.dev/docs/apps/tools/development-stores/generated-data\" target=\"_blank\" title=\"Generated test data developer docs\">Generated test data docs</a></li><li><a href=\"https://shopify.dev/docs/apps/tools/graphiql-admin-api\" target=\"_blank\" title=\"GraphiQL API explorer\">GraphiQL API explorer</a></li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "55172ef6-3a6a-4cfa-b790-88739b47891f",
+        "6e0c08d4-cd4c-439c-b5e2-a483bba29ec2",
+        "f95fe295-fbc2-4d2b-a952-72670c2ab328"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "inverse",
+        "newsletter_enable": false,
+        "newsletter_heading": "Subscribe to our emails",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": false,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 48,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "knr_footer_pjKLEy",
+    "footer"
+  ]
+}

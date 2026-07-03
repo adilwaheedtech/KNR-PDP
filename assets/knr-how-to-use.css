@@ -1,0 +1,285 @@
+/* Scoped to knr-how-to-use — BEM block */
+.knr-how-to-use {
+  --knr-how-to-use-font: 'Inter', sans-serif;
+  --knr-how-to-use-page-width: var(--knr-page-width, 1440px);
+  --knr-how-to-use-text: #000000;
+  --knr-how-to-use-text-muted: #000000;
+  --knr-how-to-use-border: #e0ddd6;
+  --knr-how-to-use-card-width-mobile: 255px;
+  --knr-how-to-use-image-size-mobile: 255px;
+  --knr-how-to-use-image-size-desktop: 448px;
+  --knr-how-to-use-card-gap-mobile: 16px;
+  --knr-how-to-use-gutter-mobile: 24px;
+  --knr-how-to-use-card-gap-desktop: 8px;
+  --knr-how-to-use-section-spacing-top: 0px;
+  --knr-how-to-use-section-spacing-bottom: 0px;
+  --knr-how-to-use-slide-count: 1;
+
+  background-color: #ffffff;
+  box-sizing: border-box;
+  color: var(--knr-how-to-use-text);
+  font-family: var(--knr-how-to-use-font);
+  margin-bottom: var(--knr-how-to-use-section-spacing-bottom);
+  margin-inline: auto;
+  margin-top: var(--knr-how-to-use-section-spacing-top);
+  max-width: var(--knr-how-to-use-page-width);
+  overflow-x: clip;
+  padding-left: var(--knr-how-to-use-gutter-mobile);
+  padding-right: 0;
+  width: 100%;
+}
+
+.knr-how-to-use__container {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: var(--knr-how-to-use-page-width);
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
+}
+
+.knr-how-to-use__heading {
+  font-family: var(--knr-how-to-use-font);
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+  margin: 0 0 24px;
+  text-align: left;
+}
+
+.knr-how-to-use__carousel {
+  display: block;
+  width: 100%;
+}
+
+.knr-how-to-use__viewport {
+  -webkit-overflow-scrolling: touch;
+  margin-left: 0;
+  margin-right: 0;
+  overflow-x: auto;
+  padding-left: 0;
+  padding-right: 0;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.knr-how-to-use__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.knr-how-to-use__track {
+  display: flex;
+  gap: var(--knr-how-to-use-card-gap-mobile);
+  width: max-content;
+}
+
+.knr-how-to-use__card {
+  display: flex;
+  flex: 0 0 var(--knr-how-to-use-card-width-mobile);
+  flex-direction: column;
+  gap: 24px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  width: var(--knr-how-to-use-card-width-mobile);
+}
+
+.knr-how-to-use__card-media {
+  aspect-ratio: 1 / 1;
+  background-color: #f3f1ec;
+  flex-shrink: 0;
+  height: var(--knr-how-to-use-image-size-mobile);
+  overflow: hidden;
+  width: var(--knr-how-to-use-image-size-mobile);
+}
+
+.knr-how-to-use__card-media--placeholder {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.knr-how-to-use__card-image {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.knr-how-to-use__card-image--placeholder {
+  height: auto;
+  object-fit: contain;
+  width: 60%;
+}
+
+.knr-how-to-use__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px;
+}
+
+.knr-how-to-use__card-step {
+  color: var(--knr-how-to-use-text-muted);
+  font-family: var(--knr-how-to-use-font);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 20px;
+  margin: 0;
+}
+
+.knr-how-to-use__card-title {
+  font-family: var(--knr-how-to-use-font);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 24px;
+  margin: 0;
+}
+
+.knr-how-to-use__card-text {
+  color: var(--knr-how-to-use-text);
+  font-family: var(--knr-how-to-use-font);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 20px;
+  margin: 0;
+}
+
+.knr-how-to-use__card-link {
+  color: var(--knr-how-to-use-text);
+  display: inline-block;
+  font-family: var(--knr-how-to-use-font);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 20px;
+  margin-top: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  width: fit-content;
+}
+
+.knr-how-to-use__progress {
+  height: 2px;
+  margin: 24px auto 0;
+  max-width: 120px;
+  overflow: visible;
+  position: relative;
+  width: 100%;
+}
+
+.knr-how-to-use__progress::before {
+  background-color: var(--knr-how-to-use-border);
+  content: '';
+  height: 1px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.knr-how-to-use__progress .knr-how-to-use__progress-fill {
+  background-color: var(--knr-how-to-use-text);
+  display: block;
+  height: 2px;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: calc(100% / var(--knr-how-to-use-slide-count));
+  will-change: left;
+  z-index: 1;
+}
+
+@media screen and (max-width: 989px) {
+  .knr-how-to-use__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 16px;
+  }
+
+  .knr-how-to-use__card-title {
+    font-size: 24px;
+  }
+
+  .knr-how-to-use__card-text {
+    font-size: 14px;
+  }
+
+  .knr-how-to-use__card-text + .knr-how-to-use__card-link {
+    margin-top: -16px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .knr-how-to-use {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .knr-how-to-use__container {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .knr-how-to-use__heading {
+    margin-bottom: 40px;
+  }
+
+  .knr-how-to-use__viewport {
+    margin-left: 0;
+    margin-right: 0;
+    overflow: visible;
+    padding-left: 0;
+    padding-right: 0;
+    scroll-snap-type: none;
+    width: 100%;
+  }
+
+  .knr-how-to-use__track {
+    display: grid;
+    gap: var(--knr-how-to-use-card-gap-desktop);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .knr-how-to-use__card {
+    flex: initial;
+    width: auto;
+  }
+
+  .knr-how-to-use__card-media {
+    height: auto;
+    max-width: var(--knr-how-to-use-image-size-desktop);
+    width: 100%;
+  }
+
+  .knr-how-to-use__card-title {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .knr-how-to-use__card-text {
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .knr-how-to-use__card-link {
+    display: none;
+  }
+
+  .knr-how-to-use__progress {
+    display: none;
+  }
+}

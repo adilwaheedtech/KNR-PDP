@@ -1,0 +1,187 @@
+{{ 'knr-newsletter.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign form_id = 'knr-newsletter-form-' | append: section.id
+  assign heading_desktop = section.settings.heading
+  assign heading_mobile = section.settings.heading_mobile
+  if heading_mobile == blank
+    assign heading_mobile = heading_desktop
+  endif
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  id="knr-newsletter-{{ section.id }}"
+  class="knr-newsletter"
+  data-section="{{ section.id }}"
+>
+  <div class="knr-newsletter__grid">
+    <div class="knr-newsletter__media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1440
+          | image_tag:
+            loading: 'lazy',
+            widths: '375, 550, 720, 1440',
+            sizes: '(min-width: 990px) 50vw, 100vw',
+            class: 'knr-newsletter__image',
+            alt: section.settings.image.alt | default: heading_desktop | escape
+        }}
+      {%- else -%}
+        <div class="knr-newsletter__media-placeholder">
+          {{ 'image' | placeholder_svg_tag: 'knr-newsletter__image knr-newsletter__image--placeholder' }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="knr-newsletter__content">
+      {%- if heading_desktop != blank -%}
+        <h2 class="knr-newsletter__heading knr-newsletter__heading--desktop">{{ heading_desktop | escape }}</h2>
+      {%- endif -%}
+
+      {%- if heading_mobile != blank -%}
+        <h2 class="knr-newsletter__heading knr-newsletter__heading--mobile">{{ heading_mobile | escape }}</h2>
+      {%- endif -%}
+
+      {% form 'customer', id: form_id, class: 'knr-newsletter__form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+
+        <div class="knr-newsletter__field-row">
+          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">
+            {{- section.settings.email_placeholder | escape -}}
+          </label>
+          <input
+            id="NewsletterEmail-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            class="knr-newsletter__input"
+            value="{{ form.email }}"
+            autocomplete="email"
+            autocapitalize="off"
+            autocorrect="off"
+            aria-required="true"
+            placeholder="{{ section.settings.email_placeholder | escape }}"
+            {% if form.errors %}
+              aria-invalid="true"
+              aria-describedby="NewsletterError-{{ section.id }}"
+              autofocus
+            {% elsif form.posted_successfully? %}
+              aria-describedby="NewsletterSuccess-{{ section.id }}"
+            {% endif %}
+            required
+          >
+          <button type="submit" class="knr-newsletter__button" name="commit">
+            {{ section.settings.button_label | escape }}
+          </button>
+        </div>
+
+        {%- if form.errors -%}
+          <p class="knr-newsletter__message knr-newsletter__message--error" id="NewsletterError-{{ section.id }}">
+            {{- form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email -}}
+          </p>
+        {%- endif -%}
+
+        {%- if form.posted_successfully? -%}
+          <p class="knr-newsletter__message knr-newsletter__message--success" id="NewsletterSuccess-{{ section.id }}" tabindex="-1">
+            {{- section.settings.success_message | escape -}}
+          </p>
+        {%- endif -%}
+      {% endform %}
+
+      {%- if section.settings.disclaimer != blank -%}
+        <p class="knr-newsletter__disclaimer">{{ section.settings.disclaimer | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "KNR Newsletter",
+  "tag": "section",
+  "class": "knr-newsletter-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (desktop)",
+      "default": "L'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines."
+    },
+    {
+      "type": "text",
+      "id": "heading_mobile",
+      "label": "Heading (mobile)",
+      "default": "Sérum précieux régénérant — l'alliance de la science botanique et du luxe naturel pour une peau visiblement rajeunie en 4 semaines."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Email placeholder",
+      "default": "E-mail"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "S'inscrire"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Merci pour votre inscription."
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "Formule brevetée, testée dermatologiquement, 97 % d'ingrédients d'origine naturelle."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Section spacing bottom",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "KNR Newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,180 @@
+/* Scoped to knr-reinsurance — BEM block */
+.knr-reinsurance {
+  --knr-reinsurance-font: 'Inter', sans-serif;
+  --knr-reinsurance-page-width: var(--knr-page-width, 1440px);
+  --knr-reinsurance-bg: #DCD5C3;
+  --knr-reinsurance-text: #000000;
+  --knr-reinsurance-text-muted: #6b6b6b;
+  --knr-reinsurance-dash: #c8c2b6;
+  --knr-reinsurance-gutter-mobile: 24px;
+  --knr-reinsurance-gutter-desktop: 40px;
+  --knr-reinsurance-inner-spacing-mobile: 40px;
+  --knr-reinsurance-inner-spacing-desktop: 80px;
+
+  background-color: var(--knr-reinsurance-bg);
+  box-sizing: border-box;
+  color: var(--knr-reinsurance-text);
+  font-family: var(--knr-reinsurance-font);
+  margin-inline: auto;
+  max-width: var(--knr-reinsurance-page-width);
+  min-width: 0;
+  overflow-x: clip;
+  padding: var(--knr-reinsurance-inner-spacing-mobile) var(--knr-reinsurance-gutter-mobile);
+  width: 100%;
+}
+
+.knr-reinsurance__carousel {
+  display: block;
+  width: 100%;
+}
+
+.knr-reinsurance__viewport {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.knr-reinsurance__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.knr-reinsurance__track {
+  display: grid;
+  grid-auto-columns: 100%;
+  grid-auto-flow: column;
+  width: 100%;
+}
+
+.knr-reinsurance__item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-inline: auto;
+  max-width: 280px;
+  padding: 0 16px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  text-align: center;
+  width: 100%;
+}
+
+.knr-reinsurance__title {
+  font-family: var(--knr-reinsurance-font);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 14px;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.knr-reinsurance__text {
+  color: var(--knr-reinsurance-text);
+  font-family: var(--knr-reinsurance-font);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 20px;
+  margin: 0;
+  text-align: center;
+}
+
+.knr-reinsurance__text.rte > :first-child {
+  margin-top: 0;
+}
+
+.knr-reinsurance__text.rte > :last-child {
+  margin-bottom: 0;
+}
+
+.knr-reinsurance__text.rte p {
+  margin: 0;
+}
+
+.knr-reinsurance__pagination {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.knr-reinsurance__dash {
+  background-color: var(--knr-reinsurance-dash);
+  display: block;
+  flex-shrink: 0;
+  height: 1px;
+  transition: background-color 0.2s ease, height 0.2s ease;
+  width: 24px;
+}
+
+.knr-reinsurance__dash.is-active {
+  background-color: var(--knr-reinsurance-text);
+  height: 2px;
+}
+
+@media screen and (max-width: 989px) {
+  .knr-reinsurance__track .knr-reinsurance__item {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .knr-reinsurance__track .knr-reinsurance__item .knr-reinsurance__text.rte > * {
+    display: inline;
+    margin: 0;
+  }
+
+  .knr-reinsurance__track .knr-reinsurance__item .knr-reinsurance__text.rte > * + *::before {
+    content: ' ';
+  }
+
+  .knr-reinsurance__track .knr-reinsurance__item .knr-reinsurance__text.rte br {
+    display: none;
+  }
+
+  .knr-reinsurance__text--desktop {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .knr-reinsurance {
+    padding: var(--knr-reinsurance-inner-spacing-desktop) var(--knr-reinsurance-gutter-desktop);
+  }
+
+  .knr-reinsurance__viewport {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .knr-reinsurance__track {
+    gap: 32px;
+    grid-auto-columns: unset;
+    grid-auto-flow: unset;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .knr-reinsurance__item {
+    padding: 0;
+  }
+
+  .knr-reinsurance__text--mobile {
+    display: none;
+  }
+
+  .knr-reinsurance__text--desktop {
+    display: block;
+  }
+
+  .knr-reinsurance__pagination {
+    display: none;
+  }
+}

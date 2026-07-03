@@ -1,0 +1,23 @@
+{%- liquid
+  assign knr_lock_product_handle = 'serum-precieux-regenerant'
+  assign knr_lock_allowed = false
+
+  if template.name == 'product' and product != blank and product.handle == knr_lock_product_handle
+    assign knr_lock_allowed = true
+  endif
+-%}
+
+{%- unless request.design_mode or knr_lock_allowed -%}
+  {%- liquid
+    assign knr_lock_product = all_products[knr_lock_product_handle]
+    if knr_lock_product != blank
+      assign knr_lock_url = knr_lock_product.url
+    else
+      assign knr_lock_url = routes.root_url | append: 'products/' | append: knr_lock_product_handle
+    endif
+  -%}
+  <meta http-equiv="refresh" content="0;url={{ knr_lock_url }}">
+  <script>
+    window.location.replace({{ knr_lock_url | json }});
+  </script>
+{%- endunless -%}
